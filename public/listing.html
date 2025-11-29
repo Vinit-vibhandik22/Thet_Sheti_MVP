@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThetSheti - Listing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Farmer Listing / शेतकरी विक्री</h1>
+    </header>
+    <div class="container">
+        <form id="listingForm">
+            <input type="text" name="name" placeholder="Produce Name / पिकाचे नाव" required>
+            <input type="number" step="any" min="0" name="price" placeholder="Price / भाव" required>
+            <input type="number" step="any" min="0" name="quantity" placeholder="Quantity / प्रमाण" required>
+            <select name="unit" required>
+                <option value="" disabled selected>Select Unit</option>
+                <option value="Kg">Kg</option>
+                <option value="Dozen">Dozen</option>
+                <option value="Quintal">Quintal</option>
+            </select>
+            <label for="image" style="display:block;margin-bottom:4px;font-weight:bold;">Produce Photo / पिकाचे चित्र</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+            <button type="submit" class="buy-now">List Produce / जमा करा</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('listingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/api/list-produce', {
+                    method: 'POST',
+                    body: formData
+                    // No headers needed; browser sets multipart for us
+                });
+                if (!response.ok) throw new Error('Network error');
+                alert('Success! Photo included.');
+                form.reset();
+            } catch (err) {
+                alert('Failed to list produce.');
+            }
+        });
+    </script>
+</body>
+</html>

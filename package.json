@@ -1,0 +1,19 @@
+{
+  "name": "thetsheti",
+  "version": "1.0.0",
+  "description": "A simple Express.js application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "nedb": "^1.8.0"
+  }
+}

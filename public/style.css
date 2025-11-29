@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #fdfbf7;
+  color: #333;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #4CAF50; /* Warmer, vibrant green */
+  color: #fff;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 20px;
+  background-color: #F7F7F7; /* Distinct light background */
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(200, 200, 175, 0.07);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover,
+button:focus {
+  background: #388E3C;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: 0 6px 22px rgba(76,175,80,0.17), 0 3px 10px rgba(255,193,7,0.09);
+  transform: translateY(-2px) scale(1.012);
+  z-index: 1;
+}
+
+/* Responsive images inside card */
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.buy-now,
+button.buy-now {
+  background: #FFC107; /* Gold/deep yellow */
+  color: #594300;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  width: 100%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.buy-now:hover,
+.buy-now:focus {
+  background: #FFB300; /* Slightly deeper gold on hover */
+  color: #3c2d00;
+}

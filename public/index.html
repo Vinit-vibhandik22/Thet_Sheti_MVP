@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThetSheti - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ThetSheti Market / थेट शेती बाजार</h1>
+    </header>
+    <div class="container">
+        <a href="listing.html">
+            <button class="buy-now" style="margin-bottom: 24px;">
+                Are you a Farmer? Sell Here
+            </button>
+        </a>
+        <div id="produce-list"></div>
+    </div>
+    <script>
+        async function loadProduce() {
+            const list = document.getElementById('produce-list');
+            list.innerHTML = "Loading...";
+            try {
+                const res = await fetch('/api/available-produce');
+                if (!res.ok) throw new Error("Failed to load produce");
+                const items = await res.json();
+                list.innerHTML = '';
+                if (items.length === 0) {
+                    list.textContent = "No produce available at the moment.";
+                    return;
+                }
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    // Show uploaded produce image or fallback to placeholder if missing
+                    const img = document.createElement('img');
+                    img.src = item.imagePath || 'https://via.placeholder.com/150x100?text=No+Image';
+                    img.className = 'produce-img';
+                    card.appendChild(img);
+
+                    const name = document.createElement('h3');
+                    name.textContent = item.name;
+
+                    const price = document.createElement('p');
+                    price.textContent = `Price: ₹${item.price} / ${item.unit}`;
+
+                    const quantity = document.createElement('p');
+                    quantity.textContent = `Quantity: ${item.quantity} ${item.unit}`;
+
+                    const buyBtn = document.createElement('button');
+                    buyBtn.className = 'buy-now';
+                    buyBtn.textContent = "Buy Now / विकत घ्या";
+                    // (Optional: Attach event handler for buying here)
+
+                    card.appendChild(name);
+                    card.appendChild(price);
+                    card.appendChild(quantity);
+                    card.appendChild(buyBtn);
+
+                    list.appendChild(card);
+                });
+            } catch (err) {
+                list.innerHTML = "Failed to load produce.";
+            }
+        }
+        loadProduce();
+    </script>
+</body>
+</html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThetSheti - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ThetSheti Market / थेट शेती बाजार</h1>
+    </header>
+    <div class="container">
+        <a href="listing.html">
+            <button class="buy-now" style="margin-bottom: 24px;">
+                Are you a Farmer? Sell Here
+            </button>
+        </a>
+        <div id="produce-list"></div>
+    </div>
+    <script>
+        async function loadProduce() {
+            const list = document.getElementById('produce-list');
+            list.innerHTML = "Loading...";
+            try {
+                const res = await fetch('/api/available-produce');
+                if (!res.ok) throw new Error("Failed to load produce");
+                const items = await res.json();
+                list.innerHTML = '';
+                if (items.length === 0) {
+                    list.textContent = "No produce available at the moment.";
+                    return;
+                }
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    // Insert placeholder image before the name
+                    const img = document.createElement('img');
+                    img.src = 'https://via.placeholder.com/150x100?text=Produce+Image';
+                    img.className = 'produce-img';
+                    card.appendChild(img);
+
+                    const name = document.createElement('h3');
+                    name.textContent = item.name;
+
+                    const price = document.createElement('p');
+                    price.textContent = `Price: ₹${item.price} / ${item.unit}`;
+
+                    const quantity = document.createElement('p');
+                    quantity.textContent = `Quantity: ${item.quantity} ${item.unit}`;
+
+                    const buyBtn = document.createElement('button');
+                    buyBtn.className = 'buy-now';
+                    buyBtn.textContent = "Buy Now / विकत घ्या";
+                    // (Optional: Attach event handler for buying here)
+
+                    card.appendChild(name);
+                    card.appendChild(price);
+                    card.appendChild(quantity);
+                    card.appendChild(buyBtn);
+
+                    list.appendChild(card);
+                });
+            } catch (err) {
+                list.innerHTML = "Failed to load produce.";
+            }
+        }
+        loadProduce();
+    </script>
+</body>
+</html>
